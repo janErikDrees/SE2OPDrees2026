@@ -37,7 +37,7 @@ public class GetraenkemarktView {
 	private TextField txtBehaeltnisse	 	= new TextField();
 	private TextArea txtAnzeige  			= new TextArea();
 	private Button btnEingabe 		 		= new Button("Eingabe");
-	private Button btnAnzeige 		 		= new Button("Anzeige");
+	//private Button btnAnzeige 		 		= new Button("Anzeige");
 	private MenuBar mnbrMenuLeiste  		= new MenuBar();
 	private Menu mnDatei             		= new Menu("Datei");
 	private MenuItem mnItmCsvImport 		= new MenuItem("csv-Import");
@@ -112,9 +112,9 @@ public class GetraenkemarktView {
 		// Buttons
 		btnEingabe.setLayoutX(20);
 		btnEingabe.setLayoutY(290);
-		btnAnzeige.setLayoutX(400);
-		btnAnzeige.setLayoutY(290);
-		pane.getChildren().addAll(btnEingabe, btnAnzeige);
+		//btnAnzeige.setLayoutX(400);
+		//btnAnzeige.setLayoutY(290);
+		pane.getChildren().addAll(btnEingabe /*,btnAnzeige*/);
 
 		// Menue
 		this.mnbrMenuLeiste.getMenus().add(mnDatei);
@@ -132,12 +132,12 @@ public class GetraenkemarktView {
 				nehmeGetraenkAuf();
 			}
 		});
-		btnAnzeige.setOnAction(new EventHandler<ActionEvent>() {
+		/*btnAnzeige.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 			public void handle(ActionEvent e) {
 				zeigeGetraenkeAn();
 			}
-		});
+		});*/
 		mnItmCsvImport.setOnAction(new EventHandler<ActionEvent>() {
 			@Override
 			public void handle(ActionEvent e) {
@@ -174,7 +174,7 @@ public class GetraenkemarktView {
 		}
 	}
 
-	private void zeigeGetraenkeAn() {
+	public void zeigeGetraenkeAn() {
 		if (this.getrModel.getGetraenk() != null) {
 			txtAnzeige.setText(this.getrModel.getGetraenk().gibGetraenkZurueck(' '));
 		} else {

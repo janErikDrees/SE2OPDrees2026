@@ -2,14 +2,16 @@ import java.io.IOException;
 
 import business.GetraenkemarktModel;
 import javafx.stage.Stage;
+import ownUtil.ObserverVonDrees;
 
-public class GetraenkemarktControl {
+public class GetraenkemarktControl implements ObserverVonDrees{
 	private GetraenkemarktView getrView;
 	private GetraenkemarktModel getrModel;
 
 	public GetraenkemarktControl(Stage primaryStage) {
-		this.getrModel = new GetraenkemarktModel();
+		this.getrModel = GetraenkemarktModel.getInstance();
 		this.getrView = new GetraenkemarktView(this, this.getrModel, primaryStage);
+		this.getrModel.addObserverVonDrees(this);
 	}
 
 	public void leseAusDatei(String typ) {
@@ -33,5 +35,11 @@ public class GetraenkemarktControl {
 		} catch (Exception exc) {
 			this.getrView.zeigeFehlermeldungsfensterAn("Unbekannter Fehler beim Speichern!");
 		}
+	}
+
+	@Override
+	public void updateVonDrees() {
+		this.getrView.zeigeGetraenkeAn();
+		
 	}
 }
