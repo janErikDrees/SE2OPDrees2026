@@ -13,7 +13,16 @@ public class Getraenk {
       	this.einkaufspreis = einkaufspreis;
        	this.verkaufspreis = verkaufspreis;
        	this.mitAlkohol = mitAlkohol;
-       	this.behaeltnisse = behaeltnisse;
+       	this.setBehaeltnisseAusStringArray(behaeltnisse);
+    }
+    
+    public void setBehaeltnisseAusStringArray(String[] array) {
+    	if(array == null) {
+    		throw new IllegalArgumentException("So geht das aber nicht");
+    	}
+    	for(int i = 0; i < array.length; i++) {
+    		this.behaeltnisse = array;
+    	}
     }
 
 	public String getArtikelnummer() {

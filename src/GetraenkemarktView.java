@@ -150,12 +150,13 @@ public class GetraenkemarktView {
 				getrContr.leseAusDatei("txt");
 			}
 		});
-		mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				getrContr.schreibeGetraenkeInCsvDatei();
-			}
-		});
+		/*
+		 * mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
+		 * 
+		 * @Override public void handle(ActionEvent e) {
+		 * getrContr.schreibeGetraenkeInCsvDatei(); } });
+		 */
+		mnItmCsvExport.setOnAction(e -> getrContr.schreibeGetraenkeInCsvDatei());
 	}
 
 	private void nehmeGetraenkAuf() {
@@ -167,7 +168,7 @@ public class GetraenkemarktView {
 				txtMitAlkohol.getText(),
 				txtBehaeltnisse.getText().split(";")
 			);
-			this.getrModel.setGetraenk(getraenk);
+			this.getrModel.addGetraenk(getraenk);
 			zeigeInformationsfensterAn("Das Getraenk wurde aufgenommen!");
 		} catch (Exception exc) {
 			zeigeFehlermeldungsfensterAn(exc.getMessage());
@@ -175,8 +176,13 @@ public class GetraenkemarktView {
 	}
 
 	public void zeigeGetraenkeAn() {
-		if (this.getrModel.getGetraenk() != null) {
-			txtAnzeige.setText(this.getrModel.getGetraenk().gibGetraenkZurueck(' '));
+		if (this.getrModel.getGetraenke() != null) {
+			//txtAnzeige.setText(this.getrModel.getGetraenke().gibGetraenkZurueck(' '));
+			txtAnzeige.clear();
+			for (Getraenk getraenk : this.getrModel.getGetraenke()) {
+				txtAnzeige.appendText(getraenk.gibGetraenkZurueck(' '));
+				txtAnzeige.appendText("\n");
+			}
 		} else {
 			zeigeInformationsfensterAn("Bisher wurde kein Getraenk aufgenommen!");
 		}

@@ -1,5 +1,6 @@
 package gui.guiWarenuebersicht;
    
+import business.Getraenk;
 import business.GetraenkemarktModel;
 import javafx.event.*;
 import javafx.scene.Scene;
@@ -10,10 +11,10 @@ import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ownUtil.*;
 
+@SuppressWarnings("unused")
 public class WarenuebersichtView {
 	
-private WarenuebersichtControl
- 	warenuebersichtControl;
+private WarenuebersichtControl warenuebersichtControl;
 private GetraenkemarktModel getraenkemarktModel;		
     	//---Anfang Attribute der grafischen Oberflaeche---
     	private Pane pane = new  Pane();
@@ -28,8 +29,7 @@ private GetraenkemarktModel getraenkemarktModel;
     		primaryStage.setScene(scene);
     		primaryStage.setTitle("Anzeige der Warenuebersicht");
     		primaryStage.show();
-    		this.warenuebersichtControl 
- 			= warenuebersichtControl;
+    		this.warenuebersichtControl = warenuebersichtControl;
  		this.getraenkemarktModel = getraenkeModel;
  		this.initKomponenten();
 		this.initListener();
@@ -67,10 +67,13 @@ private GetraenkemarktModel getraenkemarktModel;
     }
    
     public void zeigeGetraenkeAn(){
-    		if(getraenkemarktModel.getGetraenk() != null){
-    			txtAnzeigeGetraenke.setText(
-    				getraenkemarktModel.getGetraenk()
- 				.gibGetraenkZurueck(' '));
+    		if(getraenkemarktModel.getGetraenke() != null){
+    			//txtAnzeigeGetraenke.setText(getraenkemarktModel.getGetraenk().gibGetraenkZurueck(' '));
+    			txtAnzeigeGetraenke.clear();
+    			for (Getraenk getraenk : this.getraenkemarktModel.getGetraenke()) {
+    				txtAnzeigeGetraenke.appendText(getraenk.gibGetraenkZurueck(' '));
+    				txtAnzeigeGetraenke.appendText("\n");
+    			}
     		}
     		else{
     			zeigeInformationsfensterAn(
